@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Borack | Teaching Portfolio</title>
+  <style>
+    :root {
+      --navy: #1f3552;
+      --blue: #3d6f9f;
+      --cream: #f7f4ef;
+      --white: #ffffff;
+      --text: #263238;
+      --muted: #667085;
+      --gold: #d9a441;
+      --border: #e3e7ed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: var(--white);
+      padding: 64px 24px 80px;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: #f6d98b;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 700px;
+      color: #eaf1f7;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      transition: 0.2s ease;
+    }
+
+    .button.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #172033;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+    }
+
+    .profile-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .profile-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      color: #eef6ff;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: -40px auto 0;
+      padding: 0 24px 64px;
+    }
+
+    section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 16px 40px rgba(31, 53, 82, 0.08);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .two-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      background: #fbfcfd;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p, .card li {
+      color: #475467;
+      font-size: 0.98rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef4fb;
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .artifact {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .artifact:last-child {
+      border-bottom: none;
+    }
+
+    .artifact h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .artifact p {
+      color: #475467;
+    }
+
+    .artifact a {
+      color: var(--blue);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    blockquote {
+      border-left: 5px solid var(--gold);
+      padding-left: 18px;
+      color: #344054;
+      font-size: 1.05rem;
+    }
+
+    .contact-box {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      color: var(--white);
+    }
+
+    .contact-box p {
+      color: #dce8f3;
+      max-width: 720px;
+      margin: 12px auto 24px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      nav, .hero, .grid, .two-grid, .artifact {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      section {
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">Michael Borack</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#experience">Experience</a>
+        <a href="#artifacts">Artifacts</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Social Science Educator | Student Teacher | Youth Development Leader</div>
+        <h1>Teaching students to question, connect, and see themselves in history.</h1>
+        <p>
+          I am an emerging Social Science teacher committed to building classroom communities where students analyze evidence, discuss complex issues respectfully, and connect history and government to the world they live in today.
+        </p>
+        <div class="buttons">
+          <a class="button primary" href="#artifacts">View Teaching Artifacts</a>
+          <a class="button" href="mailto:mborack123@gmail.com">Contact Me</a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <h2>Portfolio Highlights</h2>
+        <ul>
+          <li><strong>Credential Area:</strong> Social Science</li>
+          <li><strong>Teaching Focus:</strong> Civics, Ethnic Studies, U.S. History</li>
+          <li><strong>Strengths:</strong> Student-centered discussion, culturally relevant instruction, historical inquiry</li>
+          <li><strong>Location:</strong> Southern California</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <span class="section-note">Professional introduction</span>
+      </div>
+      <p>
+        I earned my B.A. in History and am completing my Social Science teaching credential. My experience in classrooms and youth development settings has shaped my belief that students learn best when they are invited to think deeply, make meaningful connections, and participate actively in their own learning. I strive to create lessons that are structured, accessible, and relevant while still challenging students to analyze sources, defend claims, and consider multiple perspectives.
+      </p>
+    </section>
+
+    <section id="philosophy">
+      <div class="section-title">
+        <h2>Teaching Philosophy</h2>
+        <span class="section-note">What guides my practice</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Inquiry Before Answers</h3>
+          <p>I design lessons around essential questions that ask students to investigate, interpret, and support their thinking with evidence.</p>
+        </div>
+        <div class="card">
+          <h3>Relevance Matters</h3>
+          <p>I connect historical events and civic concepts to current issues so students can see why Social Science matters beyond the classroom.</p>
+        </div>
+        <div class="card">
+          <h3>Support With Purpose</h3>
+          <p>I use scaffolds, modeling, structured discussion, and checks for understanding to help all students access complex content.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-title">
+        <h2>Teaching & Youth Development Experience</h2>
+        <span class="section-note">Resume-aligned overview</span>
+      </div>
+      <div class="two-grid">
+        <div class="card">
+          <h3>Student Teacher — Social Science</h3>
+          <p><strong>Rancho Alamitos High School</strong></p>
+          <p>Designed and taught Civics and Ethnic Studies lessons using source analysis, structured discussion, formative assessment, and student-centered activities.</p>
+          <div class="tag-row">
+            <span class="tag">Civics</span>
+            <span class="tag">Ethnic Studies</span>
+            <span class="tag">Inquiry Lessons</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Teen Center Director</h3>
+          <p><strong>Boys & Girls Club</strong></p>
+          <p>Planned and facilitated teen programs, leadership opportunities, service projects, STEM activities, cooking clubs, and community-building events.</p>
+          <div class="tag-row">
+            <span class="tag">Youth Leadership</span>
+            <span class="tag">Program Planning</span>
+            <span class="tag">Mentorship</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="artifacts">
+      <div class="section-title">
+        <h2>Teaching Artifacts & Reflections</h2>
+        <span class="section-note">Replace links with your files</span>
+      </div>
+
+      <div class="artifact">
+        <div>
+          <h3>Civics Lesson: Rights Expanded or Limited?</h3>
+          <p>A lesson using Supreme Court cases and voting rights examples to help students evaluate how rights have changed over time. Reflection: This lesson shows my ability to connect constitutional principles to contemporary issues while prompting students to support claims with evidence.</p>
+        </div>
+        <a href="#">Add Link</a>
+      </div>
+
+      <div class="artifact">
+        <div>
+          <h3>Ethnic Studies Unit: Mexican American Case Study</h3>
+          <p>A multi-day unit exploring labor, segregation, legal challenges, community organizing, and the Chicano Rights Movement. Reflection: This unit demonstrates culturally relevant teaching, historical context-building, and student discussion around identity, power, and civic action.</p>
+        </div>
+        <a href="#">Add Link</a>
+      </div>
+
+      <div class="artifact">
+        <div>
+          <h3>Assessment Sample: Quickwrite & Discussion Organizer</h3>
+          <p>A student-facing organizer that prepares students for written analysis through group discussion and evidence collection. Reflection: This artifact shows how I scaffold writing by first giving students time to speak, organize, and refine their thinking.</p>
+        </div>
+        <a href="#">Add Link</a>
+      </div>
+
+      <div class="artifact">
+        <div>
+          <h3>Classroom Video Introduction</h3>
+          <p>A short video introduction can help administrators hear your voice, understand your teaching style, and preview the values behind your classroom practice.</p>
+        </div>
+        <a href="#">Add Link</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Classroom Practice</h2>
+        <span class="section-note">Instructional strengths</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Discussion-Based Learning</h3>
+          <p>Think-pair-share, structured academic talk, case comparisons, and student share-outs.</p>
+        </div>
+        <div class="card">
+          <h3>Historical Thinking</h3>
+          <p>Source analysis, timelines, claim-evidence reasoning, and multiple-perspective inquiry.</p>
+        </div>
+        <div class="card">
+          <h3>Accessible Instruction</h3>
+          <p>Clear modeling, graphic organizers, sentence frames, vocabulary support, and purposeful checks for understanding.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Testimonials</h2>
+        <span class="section-note">Optional section</span>
+      </div>
+      <blockquote>
+        “Michael designs lessons with clear structure, strong student support, and meaningful opportunities for students to connect classroom content to the world around them.”
+      </blockquote>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Professional Documents</h2>
+        <span class="section-note">Application materials</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Resume</h3>
+          <p>Upload or link your current teaching resume.</p>
+          <div class="tag-row"><span class="tag">Add PDF Link</span></div>
+        </div>
+        <div class="card">
+          <h3>Credential & Certifications</h3>
+          <p>Add credential status, CSET/CBEST information, CPR certification, or other relevant documents.</p>
+          <div class="tag-row"><span class="tag">Add Documents</span></div>
+        </div>
+        <div class="card">
+          <h3>Letters of Recommendation</h3>
+          <p>Include formal letters or brief excerpts from mentors, supervisors, or cooperating teachers.</p>
+          <div class="tag-row"><span class="tag">Add Letters</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-box">
+      <h2>Let’s Connect</h2>
+      <p>
+        Thank you for visiting my teaching portfolio. I welcome opportunities to discuss my classroom practice, teaching experience, and commitment to helping students become thoughtful, informed, and engaged citizens.
+      </p>
+      <div class="buttons" style="justify-content: center;">
+        <a class="button primary" href="mailto:mborack123@gmail.com">Email Me</a>
+        <a class="button" href="#">Download Resume</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Michael Borack. Teaching Portfolio.
+  </footer>
+</body>
+</html>
